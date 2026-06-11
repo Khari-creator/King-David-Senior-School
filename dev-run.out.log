@@ -1,0 +1,21 @@
+
+> school-website@0.2.0 dev
+> node scripts/dev.mjs 3000 st-jacinta
+
+   ▲ Next.js 15.5.18
+   - Local:        http://127.0.0.1:3000
+   - Network:      http://127.0.0.1:3000
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+ ✓ Starting...
+ ✓ Ready in 4.4s
+ ○ Compiling / ...
+ ✓ Compiled /api/admin/session in 26.7s (1786 modules)
+ GET /api/admin/session 200 in 16014ms
+ GET /api/admin/gallery 401 in 16060ms
+ GET / 200 in 30524ms
+ ✓ Compiled /api/admin/login in 376ms (1774 modules)
+ POST /api/admin/login 200 in 547ms
+ GET /api/admin/gallery 200 in 4517ms

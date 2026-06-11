@@ -1,0 +1,6 @@
+
+> school-website@0.2.0 dev
+> node scripts/dev.mjs 3000 st-jacinta
+
+A server is already responding on http://127.0.0.1:3000.
+Open that URL in your browser, or run `npm run dev:stop` before starting again.

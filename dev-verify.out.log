@@ -1,0 +1,36 @@
+   ▲ Next.js 15.5.18
+   - Local:        http://127.0.0.1:3000
+   - Network:      http://127.0.0.1:3000
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+ ✓ Starting...
+ ✓ Ready in 7.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 28.8s (1584 modules)
+ GET / 200 in 650ms
+ ○ Compiling /_not-found ...
+ GET / 200 in 4906ms
+ ✓ Compiled /_not-found in 4.4s (1586 modules)
+ GET /st-jacinta/logo.png 404 in 6943ms
+ GET /st-jacinta/hero.jpg 404 in 7199ms
+ ○ Compiling /icon ...
+ ✓ Compiled /icon in 3.6s (1590 modules)
+ GET /st-jacinta/logo.png 404 in 5771ms
+ GET /icon 200 in 6591ms
+ GET /st-jacinta/gallery-3.jpg 404 in 1291ms
+ GET /st-jacinta/gallery-1.jpg 404 in 1316ms
+ GET /st-jacinta/gallery-2.jpg 404 in 1348ms
+ GET /st-jacinta/logo.png 404 in 209ms
+ GET /st-jacinta/hero.jpg 404 in 219ms
+ GET / 200 in 2289ms
+ GET /st-jacinta/gallery-1.jpg 404 in 294ms
+ GET /st-jacinta/gallery-2.jpg 404 in 307ms
+ GET /st-jacinta/gallery-3.jpg 404 in 403ms
+ GET /icon 200 in 247ms
+ GET /st-jacinta/logo.png 404 in 408ms
+ ✓ Compiled in 4.2s (691 modules)
+ ✓ Compiled in 2.4s (209 modules)
+ ✓ Compiled in 1200ms (209 modules)
+ ✓ Compiled in 243ms (209 modules)
+[?25h
