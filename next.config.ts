@@ -10,20 +10,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.supabase.co",
-        pathname: "/storage/v1/object/public/**"
-      }
-      ,
-      {
-        protocol: "https",
         hostname: "**.public.blob.vercel-storage.com",
-        pathname: "/**"
-      }
-    ]
+        pathname: "/**",
+      },
+    ],
   },
   experimental: {
-    optimizePackageImports: ["lucide-react"]
-  }
+    optimizePackageImports: ["lucide-react"],
+  },
 };
 
 export default nextConfig;
