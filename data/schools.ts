@@ -926,9 +926,8 @@ export const schools: Record<SchoolId, SchoolProfile> = {
     },
     contact: {
       phone: "0705843958",
-      officePhones: ["0728388072"],
-      directorPhones: ["0722648983", "0734932916"],
-      email: "Email address to be added",
+      directorPhones: ["0722648983"],
+      email: "admissions@kingdavidschool.sc.ke",
       whatsapp: "0722648983",
       address: "Juja",
       mapLabel: "Juja",
