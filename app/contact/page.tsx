@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/contact",
     title: "Contact",
-    description: `Contact ${school.name} for admissions, visits, and parent enquiries.`
+    description: `Contact ${school.name} in ${school.location} for admissions, school visits, programme information, and parent enquiries.`
   });
 }
 

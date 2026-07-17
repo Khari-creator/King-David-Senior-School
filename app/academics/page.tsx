@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/academics",
     title: "Academics",
-    description: `Explore the academic levels, learning approach, and programme structure at ${school.name}.`
+    description: `Explore the academic programmes, curriculum, learning levels, and learner support available at ${school.name} in ${school.location}.`
   });
 }
 

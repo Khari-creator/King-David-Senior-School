@@ -79,8 +79,21 @@ export function buildMetadata({
     metadataBase: new URL(origin),
     title: resolvedTitle,
     description: resolvedDescription,
+    applicationName: school.name,
+    category: "education",
     alternates: {
       canonical: pageUrl
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1
+      }
     },
     openGraph: {
       title: resolvedTitle,

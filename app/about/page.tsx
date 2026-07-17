@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/about",
     title: "About",
-    description: `Learn the story, mission, vision, leadership, and values behind ${school.name}.`
+    description: `Learn about ${school.name} in ${school.location}, including our history, mission, Christian values, leadership, and approach to learner growth.`
   });
 }
 

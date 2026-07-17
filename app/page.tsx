@@ -26,8 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     school,
     origin,
-    title: "Home",
-    description: `${school.name} in ${school.location} offers a nurturing and well-guided learning environment shaped by strong values, purposeful teaching, and learner growth.`
+    description: school.seoDescription
   });
 }
 

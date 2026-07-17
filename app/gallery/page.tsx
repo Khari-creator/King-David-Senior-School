@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/gallery",
     title: "Gallery",
-    description: `Browse the ${school.name} gallery and preview school life, learning, events, and facilities.`
+    description: `Browse photos from ${school.name} in ${school.location}, including classroom learning, school life, events, trips, and facilities.`
   });
 }
 

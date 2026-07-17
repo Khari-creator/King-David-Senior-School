@@ -137,6 +137,7 @@ export type SchoolProfile = {
   motto: string;
   tagline: string;
   seoDescription: string;
+  siteUrl: string;
   domains: string[];
   logo: string;
   heroImage: string;
@@ -236,7 +237,8 @@ export const schools: Record<SchoolId, SchoolProfile> = {
     tagline: "A nurturing Christian school building confident learners for the CBC journey.",
     seoDescription:
       "St. Jacinta Junior Christian School is a caring CBC school in Mwiki, Kasarani Phase 3, serving learners up to Grade 9 in a disciplined Christian environment.",
-    domains: ["stjacinta-domain.co.ke", "www.stjacinta-domain.co.ke", "localhost:3000"],
+    siteUrl: "https://www.stjacintaschool.sc.ke",
+    domains: ["stjacintaschool.sc.ke", "www.stjacintaschool.sc.ke", "localhost:3000"],
     logo: "/st-jacinta/logo.png",
     heroImage: "/st-jacinta/hero.jpg",
     heroImageFit: "cover",
@@ -604,7 +606,8 @@ export const schools: Record<SchoolId, SchoolProfile> = {
     tagline: "A more structured school environment for serious learning, mature growth, and future readiness.",
     seoDescription:
       "King David Senior and Junior School offers disciplined, growth-focused learning with senior secondary roots and a CBC junior school pathway.",
-    domains: ["kingdavid-domain.co.ke", "www.kingdavid-domain.co.ke", "localhost:3001"],
+    siteUrl: "https://www.kingdavidschool.sc.ke",
+    domains: ["kingdavidschool.sc.ke", "www.kingdavidschool.sc.ke", "localhost:3001"],
     logo: "/king-david/logo.png",
     heroImage: "/king-david/hero.jpg",
     heroImageFit: "cover",
@@ -939,10 +942,10 @@ export const schools: Record<SchoolId, SchoolProfile> = {
 export const defaultSchoolId: SchoolId = "st-jacinta";
 
 export const schoolHostMap = {
-  "stjacinta-domain.co.ke": "st-jacinta",
-  "www.stjacinta-domain.co.ke": "st-jacinta",
-  "kingdavid-domain.co.ke": "king-david",
-  "www.kingdavid-domain.co.ke": "king-david",
+  "stjacintaschool.sc.ke": "st-jacinta",
+  "www.stjacintaschool.sc.ke": "st-jacinta",
+  "kingdavidschool.sc.ke": "king-david",
+  "www.kingdavidschool.sc.ke": "king-david",
   "localhost:3000": "st-jacinta",
   "127.0.0.1:3000": "st-jacinta",
   "localhost:3001": "king-david",

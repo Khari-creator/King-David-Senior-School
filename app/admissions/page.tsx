@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/admissions",
     title: "Admissions",
-    description: `Learn how to begin admissions for ${school.name}, including steps, requirements, and the best way to contact the school.`
+    description: `Apply to ${school.name} in ${school.location}. View admission steps, enrolment requirements, and direct contact details for the school.`
   });
 }
 

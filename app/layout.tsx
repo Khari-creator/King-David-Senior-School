@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import SiteHeader from "@/components/SiteHeader";
+import SchoolStructuredData from "@/components/SchoolStructuredData";
 import { getSchoolContext } from "@/lib/getSchool";
 import { buildMetadata } from "@/lib/utils";
 
@@ -44,6 +45,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={school.id === "st-jacinta" ? "theme-st-jacinta" : "theme-king-david"} style={themeVars}>
+        <SchoolStructuredData school={school} />
         <SiteHeader school={school} />
         <main className="pt-[7.25rem] md:pt-[8rem]">{children}</main>
         <FloatingWhatsAppButton school={school} />

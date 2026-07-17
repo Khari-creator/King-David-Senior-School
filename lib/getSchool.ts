@@ -108,11 +108,12 @@ export async function getSchoolContext(): Promise<SchoolContext> {
 
   const host = normalizeHost(rawHost) || "127.0.0.1:3000";
   const school = schools[resolveSchoolIdFromHost(host)];
+  const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
 
   return {
     school,
     host,
-    origin: `${protocol}://${host}`
+    origin: isLocal ? `${protocol}://${host}` : school.siteUrl
   };
 }
 
