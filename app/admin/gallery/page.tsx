@@ -33,7 +33,7 @@ export default async function AdminGalleryPage() {
     notFound();
   }
 
-  const session = await getCurrentAdminSession();
+  const session = await getCurrentAdminSession(school.id);
 
   if (!session) {
     redirect("/admin");

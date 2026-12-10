@@ -6,17 +6,19 @@ import {
   hasBlobImageStoreConfig
 } from "@/lib/blob-content";
 import {
-  ADMIN_SESSION_COOKIE_NAME,
+  getAdminSessionCookieName,
   getCustomAdminMissingConfigKeys,
   hasCustomAdminConfig,
   verifyAdminSessionToken
 } from "@/lib/custom-admin";
+import { getRequestSchoolId } from "@/lib/custom-admin-request";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
-  const missingConfigKeys = [...getCustomAdminMissingConfigKeys(), ...getBlobStoreMissingConfigKeys()];
-  const ready = hasCustomAdminConfig() && hasBlobContentStoreConfig() && hasBlobImageStoreConfig();
+  const schoolId = getRequestSchoolId(request);
+  const missingConfigKeys = [...getCustomAdminMissingConfigKeys(schoolId), ...getBlobStoreMissingConfigKeys()];
+  const ready = hasCustomAdminConfig(schoolId) && hasBlobContentStoreConfig() && hasBlobImageStoreConfig();
 
   if (!ready) {
     return NextResponse.json({
@@ -27,7 +29,10 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const session = verifyAdminSessionToken(request.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value);
+  const session = verifyAdminSessionToken(
+    schoolId,
+    request.cookies.get(getAdminSessionCookieName(schoolId))?.value
+  );
 
   return NextResponse.json({
     authenticated: Boolean(session),

@@ -1,16 +1,19 @@
 import { NextResponse } from "next/server";
 
-import { ADMIN_SESSION_COOKIE_NAME } from "@/lib/custom-admin";
+import { getAdminSessionCookieName } from "@/lib/custom-admin";
+import { getRequestSchoolId } from "@/lib/custom-admin-request";
 
 export const runtime = "nodejs";
 
-export async function POST() {
+export async function POST(request: Request) {
+  const schoolId = getRequestSchoolId(request);
+
   const response = NextResponse.json({
     ok: true
   });
 
   response.cookies.set({
-    name: ADMIN_SESSION_COOKIE_NAME,
+    name: getAdminSessionCookieName(schoolId),
     value: "",
     httpOnly: true,
     sameSite: "lax",

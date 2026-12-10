@@ -37,9 +37,9 @@ export default async function AdminPage() {
     notFound();
   }
 
-  const session = await getCurrentAdminSession();
-  const isReady = hasCustomAdminConfig() && hasBlobContentStoreConfig() && hasBlobImageStoreConfig();
-  const missingConfigKeys = [...getCustomAdminMissingConfigKeys(), ...getBlobStoreMissingConfigKeys()];
+  const session = await getCurrentAdminSession(school.id);
+  const isReady = hasCustomAdminConfig(school.id) && hasBlobContentStoreConfig() && hasBlobImageStoreConfig();
+  const missingConfigKeys = [...getCustomAdminMissingConfigKeys(school.id), ...getBlobStoreMissingConfigKeys()];
 
   if (!session) {
     return (
@@ -146,7 +146,7 @@ export default async function AdminPage() {
             Secure school-only access
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-8 text-slate-600">
-            Each admin area checks the custom St. Jacinta login session before it allows editing, publishing, image uploads,
+            Each admin area checks the custom admin login session before it allows editing, publishing, image uploads,
             or deletion.
           </p>
         </article>

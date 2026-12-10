@@ -34,7 +34,7 @@ export default async function AdminBlogPage() {
     notFound();
   }
 
-  const session = await getCurrentAdminSession();
+  const session = await getCurrentAdminSession(school.id);
 
   if (!session) {
     redirect("/admin");

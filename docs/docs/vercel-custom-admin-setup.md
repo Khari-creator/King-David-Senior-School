@@ -43,7 +43,13 @@ For the King David deployment, keep:
 
 ```env
 DEFAULT_SCHOOL_ID=king-david
+
+KING_DAVID_ADMIN_USERNAME=your-admin-username
+KING_DAVID_ADMIN_PASSWORD=your-strong-password
+KING_DAVID_ADMIN_SESSION_SECRET=your-long-random-session-secret
 ```
+
+King David has its own admin (gallery manager) with separate credentials, session cookie (`king-david-admin-session`) and storage prefix (`king-david/`). The blog manager remains St. Jacinta-only.
 
 Notes:
 

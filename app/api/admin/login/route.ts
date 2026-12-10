@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 
 import {
-  ADMIN_SESSION_COOKIE_NAME,
   createAdminSessionToken,
+  getAdminSessionCookieName,
   getAdminSessionMaxAge,
   hasCustomAdminConfig,
   validateCustomAdminCredentials
 } from "@/lib/custom-admin";
+import { getRequestSchoolId } from "@/lib/custom-admin-request";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!hasCustomAdminConfig()) {
+  const schoolId = getRequestSchoolId(request);
+
+  if (!hasCustomAdminConfig(schoolId)) {
     return NextResponse.json(
       {
         error: "Custom admin credentials are not configured."
@@ -28,7 +31,7 @@ export async function POST(request: Request) {
   const username = body.username?.trim() ?? "";
   const password = body.password ?? "";
 
-  if (!validateCustomAdminCredentials(username, password)) {
+  if (!validateCustomAdminCredentials(schoolId, username, password)) {
     return NextResponse.json(
       {
         error: "Invalid login details."
@@ -42,8 +45,8 @@ export async function POST(request: Request) {
   });
 
   response.cookies.set({
-    name: ADMIN_SESSION_COOKIE_NAME,
-    value: createAdminSessionToken(),
+    name: getAdminSessionCookieName(schoolId),
+    value: createAdminSessionToken(schoolId),
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

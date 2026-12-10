@@ -12,13 +12,12 @@ function sortPosts(posts: BlogPostRecord[]) {
 
 export async function GET(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
     }
 
-    const schoolId = "st-jacinta";
 
     if (!isBlogEnabledForSchool(schoolId)) {
       return NextResponse.json([], { status: 200 });
@@ -39,13 +38,16 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
     }
 
-    const schoolId = "st-jacinta";
+    if (!isBlogEnabledForSchool(schoolId)) {
+      return NextResponse.json({ error: "Blog is not enabled for this school." }, { status: 404 });
+    }
+
     const body = (await request.json()) as {
       id?: string | null;
       title?: string;
@@ -123,10 +125,14 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
+    }
+
+    if (!isBlogEnabledForSchool(schoolId)) {
+      return NextResponse.json({ error: "Blog is not enabled for this school." }, { status: 404 });
     }
 
     const id = request.nextUrl.searchParams.get("id")?.trim();
@@ -140,7 +146,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const schoolId = "st-jacinta";
     const posts = await readPrivateJson<BlogPostRecord[]>(getBlogIndexPath(schoolId), []);
     const postToDelete = posts.find((post) => post.id === id);
 

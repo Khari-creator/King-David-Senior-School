@@ -1,12 +1,10 @@
-import { cookies } from "next/headers";
+﻿import { cookies } from "next/headers";
 
-import {
-  ADMIN_SESSION_COOKIE_NAME,
-  verifyAdminSessionToken
-} from "@/lib/custom-admin";
+import type { SchoolId } from "@/data/schools";
+import { getAdminSessionCookieName, verifyAdminSessionToken } from "@/lib/custom-admin";
 
-export async function getCurrentAdminSession() {
+export async function getCurrentAdminSession(schoolId: SchoolId) {
   const cookieStore = await cookies();
 
-  return verifyAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value);
+  return verifyAdminSessionToken(schoolId, cookieStore.get(getAdminSessionCookieName(schoolId))?.value);
 }

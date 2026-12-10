@@ -7,7 +7,7 @@ import { createSlug } from "@/lib/utils";
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
-  const { response } = requireAdminSession(request);
+  const { response, schoolId } = requireAdminSession(request);
 
   if (response) {
     return response;
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
   const extension = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
   const fileName = createSlug(title || file.name.replace(/\.[^.]+$/, "") || `${kind}-image`);
-  const pathname = `st-jacinta/${kind}-images/${Date.now()}-${fileName}.${extension}`;
+  const pathname = `${schoolId}/${kind}-images/${Date.now()}-${fileName}.${extension}`;
   const uploadedBlob = await uploadPublicImage(pathname, file);
 
   return NextResponse.json({

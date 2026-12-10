@@ -2,19 +2,48 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import type { SchoolId } from "@/data/schools";
 
-export const CUSTOM_ADMIN_SCHOOL_ID = "st-jacinta" as const;
-export const ADMIN_SESSION_COOKIE_NAME = "st-jacinta-admin-session";
 const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
-const ADMIN_USERNAME = process.env.ST_JACINTA_ADMIN_USERNAME?.trim() ?? "";
-const ADMIN_PASSWORD = process.env.ST_JACINTA_ADMIN_PASSWORD?.trim() ?? "";
-const ADMIN_SESSION_SECRET = process.env.ST_JACINTA_ADMIN_SESSION_SECRET?.trim() ?? "";
+type AdminConfig = {
+  cookieName: string;
+  usernameKey: string;
+  passwordKey: string;
+  secretKey: string;
+  username: string;
+  password: string;
+  secret: string;
+};
+
+const ADMIN_CONFIGS: Partial<Record<SchoolId, AdminConfig>> = {
+  "st-jacinta": {
+    cookieName: "st-jacinta-admin-session",
+    usernameKey: "ST_JACINTA_ADMIN_USERNAME",
+    passwordKey: "ST_JACINTA_ADMIN_PASSWORD",
+    secretKey: "ST_JACINTA_ADMIN_SESSION_SECRET",
+    username: process.env.ST_JACINTA_ADMIN_USERNAME?.trim() ?? "",
+    password: process.env.ST_JACINTA_ADMIN_PASSWORD?.trim() ?? "",
+    secret: process.env.ST_JACINTA_ADMIN_SESSION_SECRET?.trim() ?? ""
+  },
+  "king-david": {
+    cookieName: "king-david-admin-session",
+    usernameKey: "KING_DAVID_ADMIN_USERNAME",
+    passwordKey: "KING_DAVID_ADMIN_PASSWORD",
+    secretKey: "KING_DAVID_ADMIN_SESSION_SECRET",
+    username: process.env.KING_DAVID_ADMIN_USERNAME?.trim() ?? "",
+    password: process.env.KING_DAVID_ADMIN_PASSWORD?.trim() ?? "",
+    secret: process.env.KING_DAVID_ADMIN_SESSION_SECRET?.trim() ?? ""
+  }
+};
 
 type AdminSessionPayload = {
-  schoolId: typeof CUSTOM_ADMIN_SCHOOL_ID;
+  schoolId: SchoolId;
   username: string;
   expiresAt: number;
 };
+
+export function getAdminSessionCookieName(schoolId: SchoolId) {
+  return ADMIN_CONFIGS[schoolId]?.cookieName ?? `${schoolId}-admin-session`;
+}
 
 function encodeBase64Url(value: string) {
   return Buffer.from(value, "utf8").toString("base64url");
@@ -24,54 +53,74 @@ function decodeBase64Url(value: string) {
   return Buffer.from(value, "base64url").toString("utf8");
 }
 
-function sign(value: string) {
-  return createHmac("sha256", ADMIN_SESSION_SECRET).update(value).digest("base64url");
+function sign(value: string, secret: string) {
+  return createHmac("sha256", secret).update(value).digest("base64url");
 }
 
 export function isCustomAdminEnabledForSchool(schoolId: SchoolId) {
-  return schoolId === CUSTOM_ADMIN_SCHOOL_ID;
+  return schoolId in ADMIN_CONFIGS;
 }
 
-export function hasCustomAdminConfig() {
-  return Boolean(ADMIN_USERNAME && ADMIN_PASSWORD && ADMIN_SESSION_SECRET);
+export function hasCustomAdminConfig(schoolId: SchoolId) {
+  const config = ADMIN_CONFIGS[schoolId];
+  return Boolean(config?.username && config.password && config.secret);
 }
 
-export function getCustomAdminMissingConfigKeys() {
+export function getCustomAdminMissingConfigKeys(schoolId: SchoolId) {
+  const config = ADMIN_CONFIGS[schoolId];
+
+  if (!config) {
+    return [];
+  }
+
   const missingKeys: string[] = [];
 
-  if (!ADMIN_USERNAME) {
-    missingKeys.push("ST_JACINTA_ADMIN_USERNAME");
+  if (!config.username) {
+    missingKeys.push(config.usernameKey);
   }
 
-  if (!ADMIN_PASSWORD) {
-    missingKeys.push("ST_JACINTA_ADMIN_PASSWORD");
+  if (!config.password) {
+    missingKeys.push(config.passwordKey);
   }
 
-  if (!ADMIN_SESSION_SECRET) {
-    missingKeys.push("ST_JACINTA_ADMIN_SESSION_SECRET");
+  if (!config.secret) {
+    missingKeys.push(config.secretKey);
   }
 
   return missingKeys;
 }
 
-export function validateCustomAdminCredentials(username: string, password: string) {
-  return username === ADMIN_USERNAME && password === ADMIN_PASSWORD;
+export function validateCustomAdminCredentials(schoolId: SchoolId, username: string, password: string) {
+  const config = ADMIN_CONFIGS[schoolId];
+
+  return Boolean(config && config.username && username === config.username && password === config.password);
 }
 
-export function createAdminSessionToken() {
+export function createAdminSessionToken(schoolId: SchoolId) {
+  const config = ADMIN_CONFIGS[schoolId];
+
+  if (!config) {
+    throw new Error("Admin is not enabled for this school.");
+  }
+
   const payload: AdminSessionPayload = {
-    schoolId: CUSTOM_ADMIN_SCHOOL_ID,
-    username: ADMIN_USERNAME,
+    schoolId,
+    username: config.username,
     expiresAt: Date.now() + ADMIN_SESSION_MAX_AGE * 1000
   };
   const encodedPayload = encodeBase64Url(JSON.stringify(payload));
-  const signature = sign(encodedPayload);
+  const signature = sign(encodedPayload, config.secret);
 
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifyAdminSessionToken(token: string | undefined | null): AdminSessionPayload | null {
-  if (!token || !ADMIN_SESSION_SECRET) {
+export function verifyAdminSessionToken(
+  schoolId: SchoolId,
+  token: string | undefined | null
+): AdminSessionPayload | null {
+  const config = ADMIN_CONFIGS[schoolId];
+
+  if (!token || !config?.secret) {
     return null;
   }
 
@@ -81,7 +130,7 @@ export function verifyAdminSessionToken(token: string | undefined | null): Admin
     return null;
   }
 
-  const expectedSignature = sign(encodedPayload);
+  const expectedSignature = sign(encodedPayload, config.secret);
   const signatureBuffer = Buffer.from(signature);
   const expectedBuffer = Buffer.from(expectedSignature);
 
@@ -97,8 +146,8 @@ export function verifyAdminSessionToken(token: string | undefined | null): Admin
     const payload = JSON.parse(decodeBase64Url(encodedPayload)) as AdminSessionPayload;
 
     if (
-      payload.schoolId !== CUSTOM_ADMIN_SCHOOL_ID ||
-      payload.username !== ADMIN_USERNAME ||
+      payload.schoolId !== schoolId ||
+      payload.username !== config.username ||
       payload.expiresAt <= Date.now()
     ) {
       return null;
@@ -112,8 +161,4 @@ export function verifyAdminSessionToken(token: string | undefined | null): Admin
 
 export function getAdminSessionMaxAge() {
   return ADMIN_SESSION_MAX_AGE;
-}
-
-export function getCustomAdminUsername() {
-  return ADMIN_USERNAME;
 }

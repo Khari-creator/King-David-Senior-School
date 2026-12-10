@@ -72,7 +72,7 @@ export default function AdminSignInPanel({ school }: AdminSignInPanelProps) {
           Sign in to manage {school.shortName}.
         </h2>
         <p className="mt-4 text-base leading-8 text-slate-600">
-          Enter the authenticated admin email or username and password to open the secure St. Jacinta admin panel.
+          Enter the authenticated admin email or username and password to open the secure admin panel.
         </p>
 
         <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>

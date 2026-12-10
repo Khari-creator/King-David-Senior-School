@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { schools } from "@/data/schools";
+import { schools, type SchoolId } from "@/data/schools";
 import { deletePublicBlob, getGalleryIndexPath, readPrivateJsonResult, writePrivateJson } from "@/lib/blob-content";
 import { requireAdminSession } from "@/lib/custom-admin-request";
 import type { GalleryItemRecord, GalleryCategory } from "@/lib/gallery-shared";
@@ -43,13 +43,13 @@ function createSeedGalleryId(src: string, index: number) {
   return `seed-${index + 1}-${normalizedSrc || "gallery-item"}`;
 }
 
-function createSeedGalleryItems(): GalleryItemRecord[] {
+function createSeedGalleryItems(schoolId: SchoolId): GalleryItemRecord[] {
   const now = new Date().toISOString();
 
   return sortItems(
-    schools["st-jacinta"].gallery.map((item, index) => ({
+    schools[schoolId].gallery.map((item, index) => ({
       id: createSeedGalleryId(item.src, index),
-      schoolId: "st-jacinta",
+      schoolId,
       src: item.src,
       alt: item.alt,
       category: item.category,
@@ -64,28 +64,28 @@ function createSeedGalleryItems(): GalleryItemRecord[] {
   );
 }
 
-async function readManagedGalleryItems() {
-  const path = getGalleryIndexPath("st-jacinta");
+async function readManagedGalleryItems(schoolId: SchoolId) {
+  const path = getGalleryIndexPath(schoolId);
   const storedItemsResult = await readPrivateJsonResult<GalleryItemRecord[]>(path, []);
 
   if (storedItemsResult.exists) {
     return sortItems(storedItemsResult.data);
   }
 
-  const seededItems = createSeedGalleryItems();
+  const seededItems = createSeedGalleryItems(schoolId);
   await writePrivateJson(path, seededItems);
   return seededItems;
 }
 
 export async function GET(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
     }
 
-    const items = await readManagedGalleryItems();
+    const items = await readManagedGalleryItems(schoolId);
     return NextResponse.json(items);
   } catch (error) {
     return NextResponse.json(
@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
@@ -130,12 +130,12 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date().toISOString();
-    const items = await readManagedGalleryItems();
+    const items = await readManagedGalleryItems(schoolId);
     const existingItem = body.id ? items.find((item) => item.id === body.id) : null;
 
     const nextItem: GalleryItemRecord = {
       id: existingItem?.id ?? crypto.randomUUID(),
-      schoolId: "st-jacinta",
+      schoolId,
       src: imageUrl,
       alt,
       category: body.category,
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
       existingItem ? items.map((item) => (item.id === nextItem.id ? nextItem : item)) : [...items, nextItem]
     );
 
-    await writePrivateJson(getGalleryIndexPath("st-jacinta"), updatedItems);
+    await writePrivateJson(getGalleryIndexPath(schoolId), updatedItems);
 
     return NextResponse.json(nextItem);
   } catch (error) {
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    const { response } = requireAdminSession(request);
+    const { response, schoolId } = requireAdminSession(request);
 
     if (response) {
       return response;
@@ -184,7 +184,7 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const items = await readManagedGalleryItems();
+    const items = await readManagedGalleryItems(schoolId);
     const itemToDelete = items.find((item) => item.id === id);
 
     if (!itemToDelete) {
@@ -201,7 +201,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     await writePrivateJson(
-      getGalleryIndexPath("st-jacinta"),
+      getGalleryIndexPath(schoolId),
       items.filter((item) => item.id !== id)
     );
 
