@@ -221,7 +221,7 @@ export function getNavigationLinks(schoolId: SchoolId): NavLink[] {
     ];
   }
 
-  return baseNavigationLinks;
+  return [...baseNavigationLinks, { label: "Admin", href: "/admin" }];
 }
 
 export const schools: Record<SchoolId, SchoolProfile> = {
