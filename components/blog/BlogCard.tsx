@@ -63,14 +63,14 @@ export default function BlogCard({ school, post, featured = false }: BlogCardPro
 
             <h3
               className={cn(
-                "mt-4 font-display font-semibold tracking-tight text-slate-950",
+                "mt-4 break-words font-display font-semibold tracking-tight text-slate-950",
                 featured ? "text-3xl leading-tight sm:text-[2.5rem]" : "text-2xl leading-tight"
               )}
             >
               {post.title}
             </h3>
 
-            <p className="mt-4 text-base leading-8 text-slate-600">{post.excerpt}</p>
+            <p className="mt-4 break-words text-base leading-8 text-slate-600">{post.excerpt}</p>
 
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--school-primary)]">
               Read Article
