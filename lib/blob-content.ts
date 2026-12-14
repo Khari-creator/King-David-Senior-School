@@ -87,13 +87,23 @@ export async function readPrivateJsonResult<T>(pathname: string, fallback: T): P
     };
   }
 
-  const result = await runContentStoreOperation((access) =>
-    get(pathname, {
-      access,
-      token: CONTENT_BLOB_TOKEN,
-      useCache: false
-    })
-  );
+  let result;
+
+  try {
+    result = await runContentStoreOperation((access) =>
+      get(pathname, {
+        access,
+        token: CONTENT_BLOB_TOKEN,
+        ...(access === "private" ? { useCache: false } : {})
+      })
+    );
+  } catch (error) {
+    console.error("Content store read failed", pathname, error);
+    return {
+      data: fallback,
+      exists: false
+    };
+  }
 
   if (!result) {
     return {
