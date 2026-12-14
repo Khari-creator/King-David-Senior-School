@@ -23,8 +23,13 @@ export default function BlogCard({ school, post, featured = false }: BlogCardPro
           featured ? "rounded-[2rem]" : "rounded-[1.7rem]"
         )}
       >
-        <div className={cn("grid", featured && "lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch")}>
-          <div className="relative aspect-[16/11] overflow-hidden">
+        <div className={cn("grid", featured && "lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-stretch")}>
+          <div
+            className={cn(
+              "relative aspect-[16/11] min-w-0 overflow-hidden",
+              featured && "lg:aspect-auto lg:min-h-[26rem]"
+            )}
+          >
             {post.coverImageUrl ? (
               <Image
                 src={post.coverImageUrl}
@@ -49,7 +54,7 @@ export default function BlogCard({ school, post, featured = false }: BlogCardPro
             </div>
           </div>
 
-          <div className={cn("p-6 sm:p-7", featured && "flex flex-col justify-center")}>
+          <div className={cn("min-w-0 p-6 sm:p-7", featured && "flex flex-col justify-center")}>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
               <span>{formatDisplayDate(post.publishedAt ?? post.createdAt)}</span>
               <span>{readingMinutes} min read</span>

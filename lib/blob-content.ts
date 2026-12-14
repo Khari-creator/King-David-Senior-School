@@ -90,7 +90,8 @@ export async function readPrivateJsonResult<T>(pathname: string, fallback: T): P
   const result = await runContentStoreOperation((access) =>
     get(pathname, {
       access,
-      token: CONTENT_BLOB_TOKEN
+      token: CONTENT_BLOB_TOKEN,
+      useCache: false
     })
   );
 
@@ -146,6 +147,7 @@ export async function writePrivateJson(pathname: string, value: unknown) {
       token: CONTENT_BLOB_TOKEN,
       allowOverwrite: true,
       addRandomSuffix: false,
+      cacheControlMaxAge: 60,
       contentType: "application/json"
     })
   );
