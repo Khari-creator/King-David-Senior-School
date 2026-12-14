@@ -1,4 +1,4 @@
-import { del, get, put } from "@vercel/blob";
+import { BlobNotFoundError, del, get, head, put } from "@vercel/blob";
 
 import type { SchoolId } from "@/data/schools";
 
@@ -79,6 +79,30 @@ export function getGalleryIndexPath(schoolId: SchoolId) {
   return `${schoolId}/content/gallery-items.json`;
 }
 
+async function readPublicBlobFresh(pathname: string) {
+  let metadata;
+
+  try {
+    metadata = await head(pathname, { token: CONTENT_BLOB_TOKEN });
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) {
+      return null;
+    }
+
+    throw error;
+  }
+
+  const url = new URL(metadata.url);
+  url.searchParams.set("v", String(Date.now()));
+
+  const response = await fetch(url.toString(), { cache: "no-store" });
+
+  return {
+    statusCode: response.status,
+    stream: response.body
+  };
+}
+
 export async function readPrivateJsonResult<T>(pathname: string, fallback: T): Promise<PrivateJsonReadResult<T>> {
   if (!hasBlobContentStoreConfig()) {
     return {
@@ -90,13 +114,17 @@ export async function readPrivateJsonResult<T>(pathname: string, fallback: T): P
   let result;
 
   try {
-    result = await runContentStoreOperation((access) =>
-      get(pathname, {
+    result = await runContentStoreOperation(async (access) => {
+      if (access === "public") {
+        return readPublicBlobFresh(pathname);
+      }
+
+      return get(pathname, {
         access,
         token: CONTENT_BLOB_TOKEN,
-        ...(access === "private" ? { useCache: false } : {})
-      })
-    );
+        useCache: false
+      });
+    });
   } catch (error) {
     console.error("Content store read failed", pathname, error);
     return {
