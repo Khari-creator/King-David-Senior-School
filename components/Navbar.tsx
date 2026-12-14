@@ -46,7 +46,7 @@ export default function Navbar({ school, compact = false }: NavbarProps) {
             />
             <div className="min-w-0">
               <p className="truncate text-[10px] uppercase tracking-[0.34em] text-slate-500">
-                {school.id === "st-jacinta" ? "Junior Christian School" : "Senior and Junior School"}
+                {school.id === "st-jacinta" ? "Junior Christian School" : "Pre-Primary & Primary School"}
               </p>
               <p
                 className={cn(

@@ -71,6 +71,10 @@ export function getBlogIndexPath(schoolId: SchoolId) {
   return `${schoolId}/content/blog-posts.json`;
 }
 
+export function getSiteContentPath(schoolId: SchoolId) {
+  return `${schoolId}/content/site-content.json`;
+}
+
 export function getGalleryIndexPath(schoolId: SchoolId) {
   return `${schoolId}/content/gallery-items.json`;
 }

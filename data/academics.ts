@@ -195,131 +195,131 @@ export const academicPageContentBySchool: Record<SchoolId, AcademicPageContent> 
   },
   "king-david": {
     heading: "Academics",
-    intro: "Explore the junior and senior learning pathways that shape student growth at King David Senior and Junior School.",
+    intro: "Explore the Play Group, Pre-Primary and Primary levels offered at King David School, delivered through the CBC curriculum.",
     sections: [
       {
-        id: "junior-school",
-        label: "Junior School",
-        cardTitle: "Junior School",
+        id: "pre-primary",
+        label: "Play Group & Pre-Primary",
+        cardTitle: "Play Group & Pre-Primary",
         cardSummary:
-          "A guided junior school pathway where younger learners grow through care, routine, confidence-building, and steady academic support.",
+          "A learner-friendly start for our youngest children in Play Group, PP1 and PP2, built on care, routine and Christian values.",
         heroImage: "/king-david/gallery-1.jpg",
-        heroAlt: "Junior school learning at King David",
+        heroAlt: "Pre-primary learners at King David School",
         paragraphs: [
-          "King David's junior school pathway helps younger learners settle well into school life through caring guidance, clear routines, and teacher support that builds confidence day by day.",
-          "Learning is aligned to CBC expectations while keeping the school environment structured, supportive, and welcoming for children as they grow."
+          "King David welcomes young learners into a learner-friendly environment away from the hustle and bustle of Juja Township, where they settle in with care, clear routines and teacher support.",
+          "Learning follows the new CBC curriculum, helping children build early literacy, numeracy, social skills and a moral sense of right and wrong."
         ],
-        listTitle: "The junior school pathway focuses on:",
+        listTitle: "Pre-Primary focuses on:",
         listItems: [
-          "Clear routines and supportive classroom guidance",
-          "CBC-aligned learner development",
-          "Confidence-building, participation, and teacher care",
-          "Preparation for higher levels of study"
+          "Play Group, PP1 and PP2 learning",
+          "CBC-compliant early learning",
+          "Christian values and discipline",
+          "Play and activity on ample, beautiful playing fields"
         ],
         secondaryImage: "/king-david/gallery-4.jpeg",
-        secondaryImageAlt: "Junior learners on an educational trip at King David",
-        assessmentTitle: "Junior School Support",
+        secondaryImageAlt: "Young learners at King David School",
+        assessmentTitle: "Early Learning Support",
         assessmentIntro:
-          "Junior school learners benefit from guided routines, caring teacher support, and a steady school environment that helps them settle, progress, and build confidence.",
+          "Young learners benefit from guided routines, caring teachers and a steady environment that helps them settle, progress and build confidence.",
         assessmentItems: [
-          "CBC-aligned classroom tasks and learner follow-up",
-          "Teacher guidance on routines, participation, and consistency",
-          "Progress support designed to strengthen confidence and academic habits",
-          "A structured environment that encourages discipline and readiness"
+          "CBC-aligned classroom activities and learner follow-up",
+          "Teacher guidance on routines and participation",
+          "A caring, disciplined environment",
+          "Extra-curricular activities suited to young learners"
         ],
-        photoGalleryTitle: "Junior School in Focus",
+        photoGalleryTitle: "Pre-Primary in Focus",
         photoGallery: [
           {
             src: "/king-david/gallery-4.jpeg",
-            alt: "Junior learners during an educational trip at King David"
+            alt: "Learners during an activity at King David"
           },
           {
             src: "/king-david/gallery-1.jpg",
-            alt: "Junior school classroom engagement at King David"
+            alt: "Classroom engagement at King David"
           }
         ]
       },
       {
-        id: "senior-school",
-        label: "Senior School",
-        cardTitle: "Senior School",
+        id: "lower-primary",
+        label: "Lower Primary",
+        cardTitle: "Lower Primary (Grade 1-3)",
         cardSummary:
-          "A more established senior pathway shaped by academic seriousness, responsibility, and structured progression.",
+          "Grade 1 to 3 learners build strong foundations through the CBC curriculum, discipline and Christian values.",
         heroImage: "/king-david/hero.jpg",
-        heroAlt: "Senior school learning at King David",
+        heroAlt: "Lower primary learning at King David School",
         paragraphs: [
-          "King David began as a senior secondary school, and that foundation continues to shape its academic tone today. The senior pathway reflects stronger expectations, academic seriousness, and a learning culture built around clear direction and purposeful progress.",
-          "Students are encouraged to take learning seriously, manage responsibility well, and prepare with maturity for future opportunities."
+          "In Lower Primary, learners build solid foundations in reading, writing, numeracy and the wider CBC learning areas, supported by disciplined and caring teachers.",
+          "Christian values underpin a moral sense of right and wrong, helping learners grow in character alongside academics."
         ],
-        listTitle: "The senior pathway encourages:",
+        listTitle: "Lower Primary encourages:",
         listItems: [
-          "Academic discipline and consistent study habits",
-          "Clear learner expectations and accountability",
-          "Structured progression and future readiness",
-          "Supportive guidance within a serious school culture"
+          "Strong literacy and numeracy foundations",
+          "CBC-compliant learning",
+          "Discipline and good habits",
+          "Participation in a wide range of extra-curricular activities"
         ],
         secondaryImage: "/king-david/gallery-6.jpg",
-        secondaryImageAlt: "Senior school classroom environment at King David",
-        assessmentTitle: "Senior School Development",
+        secondaryImageAlt: "Lower primary classroom at King David",
+        assessmentTitle: "Lower Primary Support",
         assessmentIntro:
-          "The senior pathway is built around stronger academic expectations, more focused study habits, and a school culture that encourages maturity and accountability.",
+          "Learners are guided with regular follow-up so that progress is steady and confidence grows term by term.",
         assessmentItems: [
-          "Consistent academic follow-up and subject engagement",
-          "Teacher guidance that reinforces responsibility and seriousness",
-          "Structured progression toward future academic opportunities",
-          "A disciplined environment that supports steady learner growth"
+          "CBC-aligned classroom tasks and assessment",
+          "Teacher guidance and learner follow-up",
+          "Positive learner habits and discipline",
+          "High quality education at very affordable fees"
         ],
-        photoGalleryTitle: "Senior Learning in Focus",
+        photoGalleryTitle: "Lower Primary in Focus",
         photoGallery: [
           {
             src: "/king-david/gallery-3.jpg",
-            alt: "Senior school event and participation at King David"
+            alt: "Learners taking part in an event at King David"
           },
           {
             src: "/king-david/gallery-6.jpg",
-            alt: "Senior classroom environment at King David"
+            alt: "Classroom environment at King David"
           }
         ]
       },
       {
-        id: "student-growth",
-        label: "Student Growth",
-        cardTitle: "Student Growth",
+        id: "upper-primary",
+        label: "Upper Primary",
+        cardTitle: "Upper Primary (Grade 4-6)",
         cardSummary:
-          "A wider school culture that develops confidence, character, leadership, and responsibility alongside academic progress.",
+          "Grade 4 to 6 learners continue a long tradition of academic success, grounded in discipline and Christian values.",
         heroImage: "/king-david/gallery-5.jpg",
-        heroAlt: "Student growth at King David",
+        heroAlt: "Upper primary learners at King David School",
         paragraphs: [
-          "At King David, learning is not only about classroom performance. The school also seeks to develop responsible, confident, and disciplined learners across both junior and senior sections.",
-          "This wider student development focus helps create a school environment where knowledge, character, and future readiness grow together from the early stages upward."
+          "Upper Primary builds on earlier learning with more depth across the CBC learning areas, preparing learners for the next stage of their education.",
+          "King David has a long history of academic success, supported by an efficient transport system, ample playing fields and a wide range of extra-curricular activities."
         ],
-        listTitle: "Student growth is supported through:",
+        listTitle: "Upper Primary is supported through:",
         listItems: [
-          "Leadership and responsibility-building opportunities",
-          "Mentorship, discipline, and guidance",
-          "Confidence in communication and presentation",
-          "A school culture that values maturity and readiness"
+          "Academic success and consistent study habits",
+          "Discipline and Christian values",
+          "Sports and extra-curricular activities",
+          "Efficient transport for learners"
         ],
         secondaryImage: "/king-david/gallery-2.jpg",
-        secondaryImageAlt: "Student growth in the junior pathway at King David",
-        assessmentTitle: "Student Growth and Guidance",
+        secondaryImageAlt: "Upper primary learners at King David",
+        assessmentTitle: "Upper Primary Guidance",
         assessmentIntro:
-          "Growth at King David goes beyond academics alone. Learners are also guided in responsibility, presentation, discipline, and confidence as part of the wider school experience.",
+          "Learners receive guidance in responsibility, confidence and academic habits as they approach the end of primary school.",
         assessmentItems: [
-          "Mentorship and teacher guidance",
-          "Discipline, responsibility, and positive learner habits",
-          "Confidence-building through participation and leadership moments",
-          "A school culture that supports maturity and future readiness"
+          "Teacher mentorship and guidance",
+          "Discipline, responsibility and positive habits",
+          "Confidence-building through participation",
+          "Fees paid twice per term, at the beginning and mid-term"
         ],
-        photoGalleryTitle: "Growth Beyond the Classroom",
+        photoGalleryTitle: "Upper Primary in Focus",
         photoGallery: [
           {
             src: "/king-david/gallery-1.jpg",
-            alt: "Student growth within the learning environment at King David"
+            alt: "Learning environment at King David"
           },
           {
             src: "/king-david/gallery-5.jpg",
-            alt: "Student growth and participation at King David"
+            alt: "Learner participation at King David"
           }
         ]
       }

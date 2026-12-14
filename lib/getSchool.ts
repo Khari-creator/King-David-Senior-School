@@ -7,6 +7,7 @@ import {
   type SchoolId,
   type SchoolProfile
 } from "@/data/schools";
+import { getSchoolWithOverrides } from "@/lib/site-content";
 
 export type SchoolContext = {
   school: SchoolProfile;
@@ -107,7 +108,7 @@ export async function getSchoolContext(): Promise<SchoolContext> {
     (rawHost.includes("localhost") || rawHost.includes("127.0.0.1") ? "http" : "https");
 
   const host = normalizeHost(rawHost) || "127.0.0.1:3000";
-  const school = schools[resolveSchoolIdFromHost(host)];
+  const school = await getSchoolWithOverrides(resolveSchoolIdFromHost(host));
   const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
 
   return {

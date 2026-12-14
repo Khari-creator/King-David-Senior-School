@@ -14,7 +14,8 @@ import SchoolLogo from "@/components/SchoolLogo";
 import SectionHeader from "@/components/SectionHeader";
 import StatsStrip from "@/components/StatsStrip";
 import TransportSection from "@/components/TransportSection";
-import { academicPageContentBySchool, getAcademicSectionHref } from "@/data/academics";
+import { getAcademicSectionHref } from "@/data/academics";
+import { getAcademicContent } from "@/lib/site-content";
 import { getPublishedBlogPostsForSchool } from "@/lib/blog";
 import { isBlogEnabledForSchool } from "@/lib/blog-shared";
 import { getGalleryItemsForSchool } from "@/lib/gallery";
@@ -34,8 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const { school } = await getSchoolContext();
   const softVariant = school.id === "st-jacinta";
-  const stJacintaAcademics = academicPageContentBySchool["st-jacinta"].sections;
-  const kingDavidAcademics = academicPageContentBySchool["king-david"].sections;
+  const stJacintaAcademics = (await getAcademicContent("st-jacinta")).sections;
+  const kingDavidAcademics = (await getAcademicContent("king-david")).sections;
   const galleryItems = await getGalleryItemsForSchool(school.id, school.gallery);
   const featuredGalleryItem = galleryItems[0];
   const supportingGalleryItems = galleryItems.slice(1, 3);
@@ -289,18 +290,18 @@ export default async function HomePage() {
                   <SectionHeader
                     school={school}
                     eyebrow="Academic Pathways"
-                    title="A more refined pathway from junior growth to senior academic readiness."
-                    description={`King David combines its senior school foundation with a structured junior pathway so learners grow with discipline, clearer direction, and stronger academic purpose.`}
+                    title="A clear CBC pathway from Play Group through Grade 6."
+                    description={`King David offers Play Group, Pre-Primary (PP1-PP2) and Grade 1-6, grounded in discipline and Christian values.`}
                   />
                   <div className="grid gap-3 sm:grid-cols-3">
                     {[
                       {
-                        label: "Senior Foundation",
-                        value: "Since 2014"
+                        label: "Levels Offered",
+                        value: "Play Group - Grade 6"
                       },
                       {
-                        label: "Junior Expansion",
-                        value: "CBC Pathway"
+                        label: "Curriculum",
+                        value: "CBC Compliant"
                       },
                       {
                         label: "Learning Culture",
@@ -321,12 +322,10 @@ export default async function HomePage() {
                 <article className="rounded-[1.7rem] border border-slate-200 bg-white p-6 shadow-[0_18px_38px_-30px_rgba(15,23,42,0.16)] sm:p-7">
                   <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Pathway Overview</p>
                   <h3 className="mt-3 text-[2rem] font-semibold leading-tight tracking-tight text-slate-950">
-                    Built to move learners from guided growth into stronger academic maturity.
+                    Quality education at very affordable fees.
                   </h3>
                   <p className="mt-4 text-base leading-8 text-slate-600">
-                    The academic structure at King David is designed to help families see a clearer progression: a junior section
-                    shaped by guidance and confidence-building, and a senior section rooted in seriousness, responsibility, and
-                    future readiness.
+                    King David Pre-Primary and Primary school offers a learner-friendly environment in Juja, with discipline, Christian values, a long history of academic success and fees paid twice per term.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link
@@ -601,7 +600,7 @@ export default async function HomePage() {
                     A stronger view into student life, classroom culture, and school identity at King David.
                   </h2>
                   <p className="max-w-3xl text-lg leading-9 text-slate-600 sm:text-[1.12rem]">
-                    Explore a more structured picture of school life, from junior pathway growth and classroom focus to senior school readiness, events, and daily student development.
+                    Explore a more structured picture of school life, from Play Group and classroom focus to playing fields, events, and daily learner development.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {galleryCategories.map((category) => (
@@ -618,12 +617,12 @@ export default async function HomePage() {
                 <div className="grid gap-4 sm:grid-cols-3">
                   {[
                     {
-                      label: "Junior Pathway",
+                      label: "Pre-Primary & Primary",
                       value: "Guided Growth"
                     },
                     {
-                      label: "Senior Identity",
-                      value: "Academic Seriousness"
+                      label: "Christian Values",
+                      value: "Discipline & Morals"
                     },
                     {
                       label: "School Culture",
@@ -717,8 +716,7 @@ export default async function HomePage() {
                       Families see more than photos. They see the school tone.
                     </h3>
                     <p className="mt-4 text-base leading-8 text-slate-600">
-                      This gallery helps parents understand the difference between guided junior growth and the stronger senior
-                      school identity, while also showing the everyday atmosphere learners experience on campus.
+                      This gallery shows the everyday atmosphere learners experience on campus, from classrooms to playing fields.
                     </p>
                   </article>
                 </MotionReveal>
@@ -727,7 +725,7 @@ export default async function HomePage() {
                   <article className="rounded-[1.7rem] border border-slate-200 bg-white px-6 py-6 shadow-[0_18px_38px_-30px_rgba(15,23,42,0.16)] sm:px-7">
                     <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Explore More</p>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                      See more of classrooms, events, senior identity, and student development.
+                      See more of classrooms, events, playing fields, and learner development.
                     </h3>
                     <div className="mt-6">
                       <Link

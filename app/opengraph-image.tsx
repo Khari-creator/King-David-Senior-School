@@ -102,7 +102,7 @@ export default async function OpenGraphImage() {
           </div>
 
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            {[`Founded ${school.founded}`, school.location, school.curriculum[0]].map((item) => (
+            {[school.founded ? `Founded ${school.founded}` : "Admission open", school.location, school.curriculum[0]].map((item) => (
               <div
                 key={item}
                 style={{

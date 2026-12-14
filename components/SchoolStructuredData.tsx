@@ -17,7 +17,7 @@ export default function SchoolStructuredData({ school }: { school: SchoolProfile
         logo: `${school.siteUrl}${school.logo}`,
         image: `${school.siteUrl}${school.heroImage}`,
         description: school.seoDescription,
-        foundingDate: school.founded,
+        ...(school.founded ? { foundingDate: school.founded } : {}),
         slogan: school.motto,
         telephone,
         ...(email ? { email } : {}),

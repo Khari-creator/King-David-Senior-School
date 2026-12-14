@@ -103,6 +103,12 @@ export default async function AdminPage() {
       description: "Add, edit, feature, and remove gallery images used on the gallery page and homepage highlights.",
       href: "/admin/gallery",
       icon: Images
+    },
+    {
+      title: "Site Content",
+      description: "Edit page wording, programs, contact details and replace the images used across the website.",
+      href: "/admin/content",
+      icon: PenSquare
     }
   ];
 

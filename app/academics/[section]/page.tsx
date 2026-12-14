@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 
 import AcademicSectionPage from "@/components/AcademicSectionPage";
 import {
-  academicPageContentBySchool,
-  getAcademicSectionById
+  academicPageContentBySchool
 } from "@/data/academics";
+import { getAcademicContent } from "@/lib/site-content";
 import { getSchoolContext } from "@/lib/getSchool";
 import { buildMetadata } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
 }: AcademicSectionRouteProps): Promise<Metadata> {
   const { school, origin } = await getSchoolContext();
   const { section: sectionId } = await params;
-  const academicSection = getAcademicSectionById(school.id, sectionId);
+  const academicSection = (await getAcademicContent(school.id)).sections.find((item) => item.id === sectionId);
 
   return buildMetadata({
     school,
@@ -50,8 +50,8 @@ export default async function AcademicSectionRoute({
 }: AcademicSectionRouteProps) {
   const { school } = await getSchoolContext();
   const { section: sectionId } = await params;
-  const pageContent = academicPageContentBySchool[school.id];
-  const academicSection = getAcademicSectionById(school.id, sectionId);
+  const pageContent = await getAcademicContent(school.id);
+  const academicSection = pageContent.sections.find((item) => item.id === sectionId);
 
   if (!academicSection) {
     notFound();

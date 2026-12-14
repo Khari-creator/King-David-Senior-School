@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (kind !== "blog" && kind !== "gallery") {
+  if (kind !== "blog" && kind !== "gallery" && kind !== "site") {
     return NextResponse.json(
       {
         error: "Upload kind is invalid."

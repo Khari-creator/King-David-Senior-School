@@ -86,8 +86,8 @@ export default function AcademicSectionPage({
                   icon: MapPin
                 },
                 {
-                  label: "Founded",
-                  value: school.founded,
+                  label: "Levels",
+                  value: school.founded || "Play Group - Grade 6",
                   icon: CalendarDays
                 }
               ].map((item) => {

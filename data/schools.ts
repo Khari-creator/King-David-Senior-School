@@ -592,16 +592,16 @@ export const schools: Record<SchoolId, SchoolProfile> = {
   },
   "king-david": {
     id: "king-david",
-    name: "King David Senior and Junior School",
+    name: "King David School",
     shortName: "King David",
     initials: "KD",
-    founded: "2014",
-    location: "Juja",
+    founded: "",
+    location: "Juja (Milima-ini)",
     director: "Agness Wairimu Kamithi",
-    motto: "Discipline, Excellence, Leadership",
-    tagline: "A more structured school environment for serious learning, mature growth, and future readiness.",
+    motto: "In Christ in Africa",
+    tagline: "Pre-Primary and Primary education in a learner-friendly environment, built on Christian values.",
     seoDescription:
-      "King David Senior and Junior School offers disciplined, growth-focused learning with senior secondary roots and a CBC junior school pathway.",
+      "King David Pre-Primary and Primary School in Juja (Milima-ini) offers Play Group, PP1-PP2 and Grade 1-6 with Christian values, CBC-compliant learning and affordable fees.",
     siteUrl: "https://www.kingdavidschool.sc.ke",
     domains: ["kingdavidschool.sc.ke", "www.kingdavidschool.sc.ke", "localhost:3001"],
     logo: "/king-david/logo.png",
@@ -618,17 +618,17 @@ export const schools: Record<SchoolId, SchoolProfile> = {
       panel: "#FFFFFF"
     },
     topBar: {
-      announcement: "Admissions are open. Families are invited to visit the school and learn more about our programmes.",
-      items: ["Senior & Junior Pathways", "Boys and Girls", "Focused Learning Culture"],
+      announcement: "Admission is open for Play Group, PP1-PP2 and Grade 1-6. Call the office to book a visit.",
+      items: ["Play Group to Grade 6", "CBC Compliant Centre", "Affordable Fees"],
       ctaLabel: "Plan a Visit"
     },
     hero: {
-      eyebrow: "Academic Structure. Learner Maturity. Future Readiness.",
+      eyebrow: "Admission is open. Pre-Primary and Primary.",
       intro:
-        "Built for families who value discipline, clear academic direction, and a learning culture that prepares students with confidence and purpose.",
+        "King David Pre-Primary and Primary School is situated in Juja, in a learner-friendly environment away from the hustle and bustle of Juja Township.",
       primaryCta: "Apply to King David",
-      secondaryCta: "View Programmes",
-      titleLines: ["King David", "Senior and Junior School"],
+      secondaryCta: "View Levels",
+      titleLines: ["King David", "Pre-Primary & Primary School"],
       backgroundImages: [
         "/king-david/gallery-3.jpg",
         "/king-david/gallery-5.jpg",
@@ -636,282 +636,266 @@ export const schools: Record<SchoolId, SchoolProfile> = {
       ],
       profiles: [
         {
-          name: "Academic Focus",
-          role: "Structured Pathway",
-          note: "A school tone shaped by seriousness, progression, and academic accountability.",
+          name: "Christian Values",
+          role: "Discipline",
+          note: "Christian values underpin a moral sense of right and wrong in every learner.",
           image: "/king-david/gallery-1.jpg"
         },
         {
-          name: "Leadership Culture",
-          role: "Growth with Discipline",
-          note: "Students are encouraged to grow in maturity, responsibility, and self-direction.",
+          name: "Academic Success",
+          role: "CBC Compliant",
+          note: "A long history of academic success in a new-curriculum CBC compliant centre.",
           image: "/king-david/gallery-5.jpg"
         },
         {
-          name: "Expanded Pathway",
-          role: "Senior Roots, Junior Growth",
-          note: "A school that evolved from senior secondary foundations into a broader learner journey.",
+          name: "Play and Activities",
+          role: "Fields and Extra-Curricular",
+          note: "Beautiful and ample playing fields and a wide range of extra-curricular activities.",
           image: "/king-david/gallery-6.jpg"
         }
       ]
     },
     summary:
-      "King David Senior and Junior School offers a disciplined learning environment where learners are guided to grow in knowledge, confidence, and responsibility.",
+      "King David Pre-Primary and Primary School in Juja (Milima-ini) offers Play Group, PP1-PP2 and Grade 1-6, with Christian discipline, CBC-compliant learning and high quality education at very affordable fees.",
     history:
-      "King David began in 2014 as a senior secondary school for boys and girls under the 8-4-4 system. In 2024, the school expanded to include a junior school aligned with Kenya's Competency Based Curriculum. The school continues to be shaped by academic structure, learner discipline, and steady progression.",
+      "King David Pre-Primary and Primary School is situated in Juja. It is located in a learner-friendly environment away from the hustle and bustle of Juja Township, off the Nairobi-Thika road at Juja Town, at the turn into the Juja Farm road. King David has a sister school, St. Jacinta Junior Christian School, at Kasarani - Mwiki.",
     mission:
-      "To provide disciplined, high-quality education that develops strong character, academic seriousness, and long-term learner readiness.",
+      "To provide high quality, Christ-centred education at very affordable fees that builds discipline, strong values and academic success.",
     vision:
-      "To be a respected school community known for structure, excellence, and the development of responsible future leaders.",
+      "To be a trusted pre-primary and primary school where learners grow in faith, knowledge and character.",
     leadershipNote:
-      "Director Agness Wairimu Kamithi continues to guide the school with a strong focus on structured learning, disciplined culture, and confidence for the future.",
+      "Director Agness Wairimu Kamithi leads the school with a focus on Christian discipline, academic success and care for every learner.",
     learnerFocus:
-      "Academic discipline, mature learner growth, strong secondary-school foundations, and a confident CBC junior pathway.",
+      "Christian discipline, a strong academic record, CBC-compliant learning, play, and a wide range of extra-curricular activities.",
     curriculum: [
-      "Senior Secondary Learning Roots",
-      "Junior School Pathway",
-      "CBC Junior School",
-      "Structured Learning Culture"
+      "Play Group",
+      "PP1 - PP2",
+      "Grade 1 - Grade 3",
+      "Grade 4 - Grade 6"
     ],
     academicSections: [
       {
-        title: "Junior School",
+        title: "Play Group and Pre-Primary",
         description:
-          "Our junior school pathway is aligned to CBC expectations and is built around guided learning, clear routines, and a school culture that encourages students to become confident, disciplined, and academically focused.",
+          "Play Group, PP1 and PP2 welcome our youngest learners into a caring, learner-friendly environment where they build confidence, routines and early skills through play and guided learning.",
         image: "/king-david/gallery-1.jpg",
-        alt: "Junior school learning at King David"
+        alt: "Pre-primary learning at King David"
       },
       {
-        title: "Senior Pathway",
+        title: "Lower Primary",
         description:
-          "King David's foundation as a senior school continues to shape a more structured academic environment where learners are encouraged to think seriously, study consistently, and prepare well for the demands of higher levels.",
-        image: "/king-david/hero.jpg",
-        alt: "Senior academic pathway at King David"
+          "Grade 1 to Grade 3 learners follow the CBC with steady teacher support, Christian values and a strong foundation in reading, writing and numeracy.",
+        image: "/king-david/gallery-2.jpg",
+        alt: "Lower primary learning at King David"
       },
       {
-        title: "Leadership Growth",
+        title: "Upper Primary",
         description:
-          "Beyond classroom learning, the school seeks to develop responsibility, maturity, discipline, and self-direction so that learners are prepared not only for examinations, but also for long-term growth and leadership.",
+          "Grade 4 to Grade 6 learners build on that foundation with discipline, academic focus and a wide range of extra-curricular activities.",
         image: "/king-david/gallery-5.jpg",
-        alt: "Leadership and learner growth at King David"
+        alt: "Upper primary learners at King David"
       }
     ],
     directorMessage: {
-      heading: "A message to families seeking purposeful education",
+      heading: "A message to families",
       paragraphs: [
-        "King David Senior and Junior School is built for families who value structure, discipline, and meaningful academic progress. We believe students thrive when they are guided within a culture of clear expectations, steady support, and purposeful teaching.",
-        "As the school continues to grow, our commitment remains the same: to offer an environment where learners are challenged to grow in knowledge, character, and confidence. We warmly welcome families who want a school that combines seriousness of learning with responsible student development."
+        "King David Pre-Primary and Primary School is built on Christian values that give every child a moral sense of right and wrong. We combine discipline with a long history of academic success.",
+        "We are a CBC compliant centre offering high quality education at very affordable fees, paid twice per term: at the beginning of term and mid-term. We warmly welcome you to visit us in Juja."
       ],
       image: "/king-david/gallery-3.jpg",
-      imageAlt: "School leadership and student development at King David",
+      imageAlt: "Learners at King David",
       role: "Director",
       signature: "Agness Wairimu Kamithi"
     },
     stats: [
-      { label: "Founded", value: "2014", icon: "calendar" },
-      { label: "Expansion", value: "Junior School 2024", icon: "sparkles" },
-      { label: "School Type", value: "Boys & Girls", icon: "users" },
-      { label: "Positioning", value: "Structured Academic Path", icon: "landmark" }
+      { label: "Levels", value: "Play Group - Grade 6", icon: "graduation-cap" },
+      { label: "Curriculum", value: "CBC Compliant", icon: "book-open" },
+      { label: "Fees", value: "Paid Twice Per Term", icon: "calendar" },
+      { label: "Location", value: "Juja (Milima-ini)", icon: "map-pin" }
     ],
     differentiators: [
       {
-        title: "Stronger academic tone",
-        description: "The school projects maturity and seriousness in ways that fit families looking for structure and direction.",
-        icon: "landmark"
+        title: "Discipline",
+        description: "Christian values underpin a moral sense of right and wrong.",
+        icon: "cross"
       },
       {
-        title: "Secondary-school foundation",
-        description: "Its origin as a senior school gives it a more established and academically focused culture.",
-        icon: "building"
+        title: "Academic success",
+        description: "A long history of academic success.",
+        icon: "trophy"
       },
       {
-        title: "Leadership and discipline",
-        description: "Student growth is framed around order, responsibility, and confidence rather than just activity.",
-        icon: "shield-check"
+        title: "Playing fields",
+        description: "Beautiful and ample playing fields.",
+        icon: "sparkles"
       },
       {
-        title: "Expanded learner journey",
-        description: "The junior school pathway allows the school to support learners more fully as they progress toward higher levels.",
+        title: "Efficient transport",
+        description: "An efficient transport system for learners.",
         icon: "compass"
+      },
+      {
+        title: "Extra-curricular activities",
+        description: "A wide range of extra-curricular activities.",
+        icon: "star"
+      },
+      {
+        title: "CBC compliant",
+        description: "A new curriculum CBC compliant centre.",
+        icon: "book-open"
+      },
+      {
+        title: "Affordable fees",
+        description: "High quality education at very affordable fees, paid twice per term: at the beginning of term and mid-term.",
+        icon: "heart-handshake"
       }
     ],
     programs: [
       {
-        title: "Senior School Foundation",
-        summary:
-          "The school's roots in secondary education shape an academic environment with strong structure, clear expectations, and purposeful direction.",
-        bullets: [
-          "Serious study culture",
-          "Stronger progression mindset",
-          "Discipline-led academic routines"
-        ]
+        title: "Play Group",
+        summary: "A gentle start to school life in a learner-friendly environment.",
+        bullets: ["Play-based learning", "Caring teachers", "Early routines"]
       },
       {
-        title: "CBC Junior Expansion",
-        summary:
-          "The junior school pathway introduced in 2024 allows the school to support learners earlier within the same broad culture of growth and seriousness.",
-        bullets: [
-          "CBC-aligned junior learning",
-          "Continuity into higher levels",
-          "Purposeful learner support"
-        ]
+        title: "PP1 - PP2",
+        summary: "Pre-primary learning that prepares children for Grade 1 under the CBC.",
+        bullets: ["CBC-aligned activities", "Early literacy and numeracy", "Christian values"]
       },
       {
-        title: "Leadership Development",
-        summary:
-          "The school encourages student growth through confidence, maturity, discipline, and the ability to carry responsibility well.",
-        bullets: [
-          "Learner responsibility",
-          "Confidence and accountability",
-          "Character growth through structure"
-        ]
+        title: "Grade 1 - Grade 6",
+        summary: "Primary education with discipline, academic focus and a wide range of extra-curricular activities.",
+        bullets: ["CBC compliant", "Strong academic record", "Sports and activities"]
       }
     ],
     values: [
       {
         title: "Discipline",
-        description: "Clear expectations and consistency help students build stronger personal responsibility.",
-        icon: "shield-check"
+        description: "Christian values underpin a moral sense of right and wrong.",
+        icon: "cross"
       },
       {
-        title: "Excellence",
-        description: "The school aims for steady progress, seriousness, and meaningful academic outcomes.",
+        title: "Academic success",
+        description: "A long history of results that families can trust.",
         icon: "trophy"
       },
       {
-        title: "Leadership",
-        description: "Students are encouraged to think ahead, speak with confidence, and carry themselves with maturity.",
+        title: "Active life",
+        description: "Ample playing fields and extra-curricular activities for every learner.",
         icon: "star"
       },
       {
-        title: "Growth",
-        description: "The environment is built to help students progress in capability, character, and future readiness.",
-        icon: "sparkles"
+        title: "Affordable quality",
+        description: "High quality education at very affordable fees.",
+        icon: "heart-handshake"
       }
     ],
     milestones: [
       {
-        year: "2014",
-        title: "School founded",
-        description: "King David begins as a senior secondary school serving boys and girls."
-      },
-      {
-        year: "Founding Stage",
-        title: "Built under the 8-4-4 system",
-        description: "Its earliest identity was rooted in structured secondary education."
-      },
-      {
-        year: "Growth",
-        title: "Developed a stronger academic profile",
-        description: "The school continued to grow around discipline, seriousness, and steady academic progression."
-      },
-      {
-        year: "2024",
-        title: "Junior school introduced",
-        description: "A CBC-aligned junior pathway expanded the school's learner journey."
-      },
-      {
         year: "Today",
-        title: "Senior and junior identity",
-        description: "The school now combines structured roots with a broader and more future-facing offering."
+        title: "Pre-Primary and Primary",
+        description: "King David offers Play Group, PP1-PP2 and Grade 1-6 in Juja (Milima-ini)."
+      },
+      {
+        year: "Sister school",
+        title: "St. Jacinta Junior Christian School",
+        description: "Our sister school is located at Kasarani - Mwiki."
       }
     ],
     coCurricular: [
-      "Clubs and student leadership opportunities",
-      "Events that support confidence and presentation",
+      "A wide range of extra-curricular activities",
+      "Beautiful and ample playing fields",
       "Sport and physical development activities",
-      "Growth experiences that reinforce discipline and teamwork"
+      "Christian values and character growth"
     ],
     gallery: [
       {
         src: "/king-david/gallery-1.jpg",
-        alt: "Junior school learning at King David",
+        alt: "Pre-primary learning at King David",
         category: "Learning"
       },
       {
         src: "/king-david/gallery-2.jpg",
-        alt: "Junior pathway classroom learning at King David",
+        alt: "Classroom learning at King David",
         category: "Learning"
       },
       {
         src: "/king-david/gallery-4.jpeg",
-        alt: "Junior learners on an educational trip at King David",
+        alt: "Learners on an educational trip at King David",
         category: "Events"
       },
       {
         src: "/king-david/gallery-3.jpg",
-        alt: "Student event and participation at King David",
+        alt: "Learner event and participation at King David",
         category: "Events"
       },
       {
         src: "/king-david/gallery-5.jpg",
-        alt: "Student life and guided growth at King David",
+        alt: "School life at King David",
         category: "School Life"
       },
       {
         src: "/king-david/gallery-6.jpg",
-        alt: "Senior school classroom environment at King David",
+        alt: "Classroom environment at King David",
         category: "Facilities"
       }
     ],
     transport: {
       eyebrow: "School Transport",
-      title: "Transport support that keeps school movement calm, reliable, and better coordinated.",
+      title: "An efficient transport system for King David learners.",
       description:
-        "At King David, transport is presented as a practical extension of the school's structured culture, supporting daily learner movement and school activities without overpowering the image itself.",
+        "King David runs an efficient transport system that supports daily learner movement and school trips.",
       image: "/king-david/transport.jpg",
       imageAlt: "King David school buses during a learner trip",
       availabilityNote:
-        "The transport option supports smoother coordination for learner movement, selected trips, and organised school-day planning.",
+        "Call the office for routes, availability and transport fees.",
       highlights: [
-        { label: "Coordination", value: "Better organised learner movement" },
-        { label: "School Trips", value: "Useful support during planned outings" },
-        { label: "Daily Routine", value: "A steadier rhythm for families" }
+        { label: "Reliable", value: "Efficient transport system" },
+        { label: "School Trips", value: "Support for planned outings" },
+        { label: "Daily Routine", value: "A steady rhythm for families" }
       ],
       contactNote:
-        "For route guidance, current availability, or direct clarification from the school team, families can call or message the school.",
+        "For route guidance and availability, call or message the school office.",
       ctaLabel: "WhatsApp Us",
-      ctaHref: "https://wa.me/254722648983",
+      ctaHref: "https://wa.me/254722648963",
       features: [
         {
-          title: "Structured movement support",
-          description: "Transport complements the school's orderly culture by helping daily movement feel more coordinated."
+          title: "Efficient transport",
+          description: "A dependable transport system for learners travelling to and from school."
         },
         {
           title: "Practical help for families",
-          description: "The service helps reduce transport uncertainty for parents who want a more dependable school routine."
+          description: "Reduces transport uncertainty for parents."
         },
         {
           title: "Trip-day readiness",
-          description: "School transport also supports outings and shared school activities with more organised planning."
+          description: "School transport also supports outings and shared school activities."
         }
       ]
     },
     featuredVideo: {
       eyebrow: "Kindergarten Graduation",
-      title: "A junior-school milestone that shows the warmth behind King David's structured culture.",
+      title: "A pre-primary milestone at King David.",
       description:
-        "This kindergarten graduation highlight helps families see the younger side of King David as well, showing celebration, confidence, and meaningful learner milestones alongside the school's senior identity.",
+        "This kindergarten graduation highlight shows the celebration, confidence and care behind King David's pre-primary learners.",
       src: "/king-david/kindergarten-graduation.mp4",
       poster: "/king-david/gallery-4.jpeg",
-      label: "Junior Milestone",
+      label: "Pre-Primary Milestone",
       caption: "Kindergarten graduation highlight at King David.",
       highlights: [
         { label: "Learner Milestone", value: "A proud early-years graduation moment" },
-        { label: "School Culture", value: "Celebration alongside discipline and growth" },
-        { label: "Family View", value: "A warmer look at the junior pathway" }
+        { label: "School Culture", value: "Celebration alongside Christian values" },
+        { label: "Family View", value: "A warm look at pre-primary life" }
       ],
       ctaLabel: "Explore the Gallery",
       ctaHref: "/gallery"
     },
     admissions: {
       intro:
-        "King David welcomes families who want a more structured and academically focused school environment for their children.",
+        "Admission is open for Play Group, PP1-PP2 and Grade 1-6. Fees are paid twice per term: at the beginning of term and mid-term.",
       steps: [
-        "Reach out to the school for an admissions conversation.",
-        "Visit the school to understand the environment and expectations.",
+        "Call the school office to ask about admission.",
+        "Visit the school in Juja (Milima-ini) to meet the team.",
         "Submit learner details and supporting documents.",
-        "Complete an assessment or interview where applicable.",
         "Receive admission confirmation and reporting guidance."
       ],
       requirements: [
@@ -921,16 +905,16 @@ export const schools: Record<SchoolId, SchoolProfile> = {
         "Passport photos if required"
       ],
       familyNote:
-        "Families are encouraged to call or WhatsApp the school directly for the quickest admissions support."
+        "Call the office on 0722 648 963, 0705 483 958 or 0728 388 072 for the quickest admissions support."
     },
     contact: {
-      phone: "0705843958",
-      directorPhones: ["0722648983"],
+      phone: "0722648963",
+      directorPhones: ["0705483958", "0728388072"],
       email: "admissions@kingdavidschool.sc.ke",
-      whatsapp: "0722648983",
-      address: "Juja",
-      mapLabel: "Juja",
-      mapQuery: "Juja, Kenya"
+      whatsapp: "0722648963",
+      address: "Juja (Milima-ini), off the Nairobi-Thika road",
+      mapLabel: "Juja (Milima-ini)",
+      mapQuery: "Juja Farm Road, Juja, Kenya"
     }
   }
 };

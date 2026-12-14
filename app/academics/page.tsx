@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { academicPageContentBySchool, getAcademicSectionHref } from "@/data/academics";
+import { getAcademicSectionHref } from "@/data/academics";
+import { getAcademicContent } from "@/lib/site-content";
 import { getSchoolContext } from "@/lib/getSchool";
 import { buildMetadata, cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AcademicsPage() {
   const { school } = await getSchoolContext();
   const softVariant = school.id === "st-jacinta";
-  const pageContent = academicPageContentBySchool[school.id];
+  const pageContent = await getAcademicContent(school.id);
 
   return (
     <>
