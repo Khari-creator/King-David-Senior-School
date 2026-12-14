@@ -16,6 +16,7 @@ import StatsStrip from "@/components/StatsStrip";
 import TransportSection from "@/components/TransportSection";
 import { academicPageContentBySchool, getAcademicSectionHref } from "@/data/academics";
 import { getPublishedBlogPostsForSchool } from "@/lib/blog";
+import { isBlogEnabledForSchool } from "@/lib/blog-shared";
 import { getGalleryItemsForSchool } from "@/lib/gallery";
 import { getSchoolContext } from "@/lib/getSchool";
 import { buildMetadata, cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ export default async function HomePage() {
   const kingDavidFeaturedGalleryItem = galleryItems[0] ?? school.gallery[0];
   const kingDavidSupportingGalleryItems = galleryItems.slice(1, 3);
   const galleryCategories = Array.from(new Set(galleryItems.map((item) => item.category))).slice(0, 4);
-  const recentBlogPosts = softVariant ? await getPublishedBlogPostsForSchool(school.id, 3) : [];
+  const recentBlogPosts = isBlogEnabledForSchool(school.id) ? await getPublishedBlogPostsForSchool(school.id, 3) : [];
   const welcomePillars = softVariant
     ? [
         {
@@ -440,7 +441,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {softVariant ? (
+      {isBlogEnabledForSchool(school.id) ? (
         <StJacintaBlogPreview school={school} posts={recentBlogPosts} />
       ) : null}
 

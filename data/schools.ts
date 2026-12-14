@@ -212,16 +212,12 @@ export const baseNavigationLinks: NavLink[] = [
   { label: "Contact", href: "/contact" }
 ];
 
-export function getNavigationLinks(schoolId: SchoolId): NavLink[] {
-  if (schoolId === "st-jacinta") {
-    return [
-      ...baseNavigationLinks,
-      { label: "Blog", href: "/blog" },
-      { label: "Admin", href: "/admin" }
-    ];
-  }
-
-  return [...baseNavigationLinks, { label: "Admin", href: "/admin" }];
+export function getNavigationLinks(_schoolId: SchoolId): NavLink[] {
+  return [
+    ...baseNavigationLinks,
+    { label: "Blog", href: "/blog" },
+    { label: "Admin", href: "/admin" }
+  ];
 }
 
 export const schools: Record<SchoolId, SchoolProfile> = {

@@ -23,7 +23,7 @@ export default function StJacintaBlogPreview({ school, posts }: StJacintaBlogPre
           school={school}
           eyebrow="School Blog"
           title="Latest updates, learning highlights, and school stories."
-          description="This space helps parents and guardians keep up with academic milestones, school activities, learner moments, and important St. Jacinta updates."
+          description={`This space helps parents and guardians keep up with academic milestones, school activities, learner moments, and important ${school.shortName} updates.`}
         />
 
         <Link

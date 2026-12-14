@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     origin,
     pathname: "/blog",
     title: "Blog",
-    description: `Read the latest St. Jacinta school news, learning highlights, and parent updates.`
+    description: `Read the latest ${school.shortName} school news, learning highlights, and parent updates.`
   });
 }
 
@@ -49,7 +49,7 @@ export default async function BlogPage() {
       <PageHero
         school={school}
         eyebrow="School Blog"
-        title="News, learning stories, and updates from St. Jacinta."
+        title={`News, learning stories, and updates from ${school.shortName}.`}
         description="Follow academic highlights, school events, learner moments, and important updates shared with families and the wider school community."
       />
 
@@ -58,7 +58,7 @@ export default async function BlogPage() {
           school={school}
           eyebrow="Latest Articles"
           title="A dedicated space for school news and parent-facing updates."
-          description="The St. Jacinta blog is designed to help families stay close to school life through thoughtful updates, meaningful stories, and timely announcements."
+          description={`The ${school.shortName} blog is designed to help families stay close to school life through thoughtful updates, meaningful stories, and timely announcements.`}
         />
 
         {featuredPost ? (
@@ -81,7 +81,7 @@ export default async function BlogPage() {
 
       <CTASection
         school={school}
-        title="Would you like to learn more about St. Jacinta?"
+        title={`Would you like to learn more about ${school.shortName}?`}
         description="Please contact the school to arrange a visit, ask questions, or explore the admissions journey for your family."
       />
     </>

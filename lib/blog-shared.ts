@@ -1,7 +1,7 @@
 import type { SchoolId } from "@/data/schools";
 
 export const ST_JACINTA_BLOG_SCHOOL_ID = "st-jacinta" as const;
-export const BLOG_ENABLED_SCHOOL_IDS: readonly SchoolId[] = [ST_JACINTA_BLOG_SCHOOL_ID];
+export const BLOG_ENABLED_SCHOOL_IDS: readonly SchoolId[] = [ST_JACINTA_BLOG_SCHOOL_ID, "king-david"];
 
 export type BlogPostStatus = "draft" | "published";
 

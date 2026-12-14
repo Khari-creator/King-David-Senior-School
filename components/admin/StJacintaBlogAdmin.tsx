@@ -562,7 +562,7 @@ export default function StJacintaBlogAdmin({ school, sessionUsername }: StJacint
                 <p className="text-xs uppercase tracking-[0.28em] text-slate-500">Publishing Note</p>
                 <p className="mt-4 text-sm leading-7 text-slate-600">
                   Draft posts stay in the private content store until you publish them, and published posts appear on the
-                  public St. Jacinta blog automatically.
+                  public {school.shortName} blog automatically.
                 </p>
               </article>
             </div>
