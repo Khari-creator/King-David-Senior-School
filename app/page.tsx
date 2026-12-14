@@ -15,6 +15,7 @@ import SectionHeader from "@/components/SectionHeader";
 import StatsStrip from "@/components/StatsStrip";
 import TransportSection from "@/components/TransportSection";
 import { getAcademicSectionHref } from "@/data/academics";
+import { schools } from "@/data/schools";
 import { getAcademicContent } from "@/lib/site-content";
 import { getPublishedBlogPostsForSchool } from "@/lib/blog";
 import { isBlogEnabledForSchool } from "@/lib/blog-shared";
@@ -346,7 +347,12 @@ export default async function HomePage() {
               </div>
 
               <div className="mt-10 grid gap-5 xl:grid-cols-3">
-                {kingDavidAcademics.map((section, index) => (
+                {kingDavidAcademics.map((section, index) => {
+                  const pathwayImage = school.academicSections[index]?.image;
+                  const baseImage = schools[school.id].academicSections[index]?.image;
+                  const cardImage = pathwayImage && pathwayImage !== baseImage ? pathwayImage : section.heroImage;
+
+                  return (
                   <article
                     key={section.id}
                     className="group overflow-hidden rounded-[1.7rem] border border-slate-200 bg-white shadow-[0_24px_54px_-36px_rgba(15,23,42,0.18)]"
@@ -354,7 +360,7 @@ export default async function HomePage() {
                     <Link href={getAcademicSectionHref(section.id)} className="block">
                       <div className="relative aspect-[16/11] overflow-hidden">
                         <Image
-                          src={section.heroImage}
+                          src={cardImage}
                           alt={section.heroAlt}
                           fill
                           sizes="(max-width: 1279px) 100vw, 33vw"
@@ -393,7 +399,8 @@ export default async function HomePage() {
                       </div>
                     </Link>
                   </article>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-8 grid gap-5 lg:grid-cols-[1.04fr_0.96fr]">
